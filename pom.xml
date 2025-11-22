@@ -13,8 +13,8 @@
     <name>OSGi Karaf Demo Parent</name>
 
     <modules>
-        <module>servicio-mensajes</module>
-        <module>cliente-mensajes</module>
+        <module>servicio-vallejo</module>
+        <module>cliente-vallejo</module>
     </modules>
 
     <properties>

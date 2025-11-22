@@ -12,30 +12,21 @@
         <version>1.0.0</version>
     </parent>
 
-    <artifactId>cliente-mensajes</artifactId>
+    <artifactId>servicio-vallejo</artifactId>
     <packaging>bundle</packaging>
-    <name>Cliente Mensajes</name>
+    <name>Servicio Vallejo</name>
 
     <dependencies>
-        <!-- Dependencia principal de OSGi -->
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>org.osgi.core</artifactId>
             <version>6.0.0</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- Dependencia hacia el bundle del servicio -->
-        <dependency>
-            <groupId>com.ejemplo.karaf</groupId>
-            <artifactId>servicio-mensajes</artifactId>
-            <version>1.0.0</version>
-        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- 🔹 Compilador configurado para Java 22 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -46,7 +37,6 @@
                 </configuration>
             </plugin>
 
-            <!-- 🔹 Plugin que genera el bundle OSGi -->
             <plugin>
                 <groupId>org.apache.felix</groupId>
                 <artifactId>maven-bundle-plugin</artifactId>
@@ -54,23 +44,19 @@
                 <extensions>true</extensions>
                 <configuration>
                     <instructions>
-                        <Bundle-Name>Cliente Mensajes</Bundle-Name>
-                        <Bundle-SymbolicName>com.ejemplo.karaf.cliente</Bundle-SymbolicName>
+                        <Bundle-Name>Servicio Vallejo</Bundle-Name>
+                        <Bundle-SymbolicName>com.ejemplo.karaf.servicio</Bundle-SymbolicName>
                         <Bundle-Version>1.0.0</Bundle-Version>
 
-                        <!-- Paquete exportado -->
                         <Export-Package>
-                            com.ejemplo.karaf.cliente
+                            com.ejemplo.karaf.servicio.api
                         </Export-Package>
 
-                        <!-- Paquetes importados necesarios -->
                         <Import-Package>
-                            com.ejemplo.karaf.servicio.api,
                             org.osgi.framework
                         </Import-Package>
 
-                        <!-- Clase principal (activador OSGi) -->
-                        <Main-Class>com.ejemplo.karaf.cliente.ClienteActivator</Main-Class>
+                        <Main-Class>com.ejemplo.karaf.servicio.impl.MensajeServiceImpl</Main-Class>
                     </instructions>
                 </configuration>
             </plugin>
